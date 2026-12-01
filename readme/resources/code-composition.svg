@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="302" viewBox="0 0 1120 302" role="img" aria-labelledby="title desc">
-  <title id="title">Code composition</title><desc id="desc">Language distribution by bytes in public non-fork, non-archived repositories. Snapshot 2026.11.30.</desc>
+  <title id="title">Code composition</title><desc id="desc">Language distribution by bytes in public non-fork, non-archived repositories. Snapshot 2026.12.01.</desc>
   <rect width="1120" height="302" fill="#071015"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="52" y="39" font-family="monospace" font-size="14" letter-spacing="2" fill="#adefd3">CODE / COMPOSITION</text>
@@ -14,16 +14,16 @@
     <text x="665.6666666666667" y="191" text-anchor="end" fill="#91aaa9" font-size="17">21.9%</text><rect x="737.11" y="127" width="157.70" height="24" rx="3" fill="#b6a8e3"/>
     <circle cx="733.3333333333334" cy="186" r="4" fill="#b6a8e3"/>
     <text x="749.3333333333334" y="191" fill="#dfebe7" font-size="18">Verilog</text>
-    <text x="1004.3333333333334" y="191" text-anchor="end" fill="#91aaa9" font-size="17">15.8%</text><rect x="897.81" y="127" width="51.27" height="24" rx="3" fill="#d0dcd9"/>
+    <text x="1004.3333333333334" y="191" text-anchor="end" fill="#91aaa9" font-size="17">15.8%</text><rect x="897.80" y="127" width="51.28" height="24" rx="3" fill="#d0dcd9"/>
     <circle cx="56" cy="229" r="4" fill="#d0dcd9"/>
     <text x="72" y="234" fill="#dfebe7" font-size="18">HTML</text>
     <text x="327" y="234" text-anchor="end" fill="#91aaa9" font-size="17">5.3%</text><rect x="952.08" y="127" width="39.37" height="24" rx="3" fill="#72959d"/>
     <circle cx="394.6666666666667" cy="229" r="4" fill="#72959d"/>
     <text x="410.6666666666667" y="234" fill="#dfebe7" font-size="18">C</text>
-    <text x="665.6666666666667" y="234" text-anchor="end" fill="#91aaa9" font-size="17">4.2%</text><rect x="994.45" y="127" width="70.55" height="24" rx="3" fill="#b8ad95"/>
+    <text x="665.6666666666667" y="234" text-anchor="end" fill="#91aaa9" font-size="17">4.2%</text><rect x="994.44" y="127" width="70.56" height="24" rx="3" fill="#b8ad95"/>
     <circle cx="733.3333333333334" cy="229" r="4" fill="#b8ad95"/>
     <text x="749.3333333333334" y="234" fill="#dfebe7" font-size="18">Other</text>
     <text x="1004.3333333333334" y="234" text-anchor="end" fill="#91aaa9" font-size="17">7.2%</text>
-    <text x="52" y="275" font-family="monospace" font-size="12" fill="#91aaa9">SNAPSHOT / 2026.11.30</text>
+    <text x="52" y="275" font-family="monospace" font-size="12" fill="#91aaa9">SNAPSHOT / 2026.12.01</text>
   </g>
 </svg>
