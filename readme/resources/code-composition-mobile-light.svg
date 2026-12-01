@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="480" viewBox="0 0 620 480" role="img" aria-labelledby="title desc">
+  <title id="title">Code composition</title><desc id="desc">Language distribution by bytes in public non-fork, non-archived repositories. Snapshot 2026.12.01.</desc>
+  <rect width="620" height="480" fill="#f5f8f7"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="46" font-family="monospace" font-size="17" letter-spacing="2" fill="#136b67">CODE / COMPOSITION</text>
+    <text x="36" y="100" font-size="34" fill="#1a3036">A little of what I build with.</text>
+    <text x="36" y="139" text-anchor="start" font-size="17" fill="#4f696e">PUBLIC SOURCE REPOS · BYTES</text>
+    <rect x="36.00" y="185" width="246.68" height="25" rx="3" fill="#287f75"/>
+    <circle cx="40" cy="254" r="4" fill="#287f75"/>
+    <text x="56" y="259" fill="#314f54" font-size="21">Python</text>
+    <text x="260" y="259" text-anchor="end" fill="#4f696e" font-size="20">45.6%</text><rect x="285.68" y="185" width="116.85" height="25" rx="3" fill="#3f7e98"/>
+    <circle cx="314" cy="254" r="4" fill="#3f7e98"/>
+    <text x="330" y="259" fill="#314f54" font-size="21">C++</text>
+    <text x="534" y="259" text-anchor="end" fill="#4f696e" font-size="20">21.9%</text><rect x="405.53" y="185" width="83.67" height="25" rx="3" fill="#8270b1"/>
+    <circle cx="40" cy="311" r="4" fill="#8270b1"/>
+    <text x="56" y="316" fill="#314f54" font-size="21">Verilog</text>
+    <text x="260" y="316" text-anchor="end" fill="#4f696e" font-size="20">15.8%</text><rect x="492.20" y="185" width="26.27" height="25" rx="3" fill="#8ca5a0"/>
+    <circle cx="314" cy="311" r="4" fill="#8ca5a0"/>
+    <text x="330" y="316" fill="#314f54" font-size="21">HTML</text>
+    <text x="534" y="316" text-anchor="end" fill="#4f696e" font-size="20">5.3%</text><rect x="521.47" y="185" width="19.85" height="25" rx="3" fill="#4b6970"/>
+    <circle cx="40" cy="368" r="4" fill="#4b6970"/>
+    <text x="56" y="373" fill="#314f54" font-size="21">C</text>
+    <text x="260" y="373" text-anchor="end" fill="#4f696e" font-size="20">4.2%</text><rect x="544.33" y="185" width="36.67" height="25" rx="3" fill="#a5977d"/>
+    <circle cx="314" cy="368" r="4" fill="#a5977d"/>
+    <text x="330" y="373" fill="#314f54" font-size="21">Other</text>
+    <text x="534" y="373" text-anchor="end" fill="#4f696e" font-size="20">7.2%</text>
+    <text x="36" y="453" font-family="monospace" font-size="15" fill="#4f696e">SNAPSHOT / 2026.12.01</text>
+  </g>
+</svg>

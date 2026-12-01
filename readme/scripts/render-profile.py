@@ -17,6 +17,9 @@ MUTED = (118, 151, 154)
 W, H, SCALE = 1400, 700, 1.6
 SIZE = (1120, 560)
 MOBILE = False
+LIGHT = False
+LINE = (44, 68, 72)
+TRACK = (42, 61, 66)
 LABELS = {'g1': 'HUMANOID ROBOT', 'piper': 'ROBOTIC ARM', 'sharpa': 'DEXTEROUS HAND', 'go2': 'QUADRUPED ROBOT'}
 
 
@@ -31,9 +34,9 @@ def font(size, mono=False, medium=False):
     raise RuntimeError('Install fonts-inter and fonts-dejavu-core before rendering.')
 
 
-def text(draw, x, y, value, size, color=FG, mono=False, medium=False):
+def text(draw, x, y, value, size, color=None, mono=False, medium=False):
     draw.text((round(x * SCALE), round(y * SCALE)), value,
-              font=font(size, mono, medium), fill=color)
+              font=font(size, mono, medium), fill=FG if color is None else color)
 
 
 def gradient_text(im, x, y, value, size):
@@ -43,7 +46,8 @@ def gradient_text(im, x, y, value, size):
     ramp = Image.new('RGB', im.size)
     d = ImageDraw.Draw(ramp)
     left, right = round(x*SCALE), round((x+size*4.4)*SCALE)
-    stops = [(223, 255, 239), (137, 229, 217), (156, 174, 246)]
+    stops = ([(15, 102, 98), (28, 113, 146), (94, 82, 165)] if LIGHT
+             else [(223, 255, 239), (137, 229, 217), (156, 174, 246)])
     for col in range(im.width):
         t = min(1, max(0, (col-left)/max(1,right-left))) * 2
         index = min(1, int(t)); frac = t-index
@@ -55,7 +59,7 @@ def gradient_text(im, x, y, value, size):
 def background():
     im = Image.new('RGB', (round(W*SCALE), round(H*SCALE)), BG)
     d = ImageDraw.Draw(im)
-    d.ellipse(tuple(round(v*SCALE) for v in (775, 130, 1275, 630)), fill=(10, 33, 37))
+    d.ellipse(tuple(round(v*SCALE) for v in (775, 130, 1275, 630)), fill=(219, 234, 233) if LIGHT else (10, 33, 37))
     im = im.filter(ImageFilter.GaussianBlur(90*SCALE))
     d = ImageDraw.Draw(im)
     if MOBILE:
@@ -64,9 +68,9 @@ def background():
         d = ImageDraw.Draw(im)
         text(d, 44, 241, 'Intelligence, in contact.', 35, medium=True)
         text(d, 44, 304, 'Learning to interact with the physical world.', 21, MUTED)
-        d.line(tuple(round(v*SCALE) for v in (44, 385, 656, 385)), fill=(44, 68, 72), width=2)
+        d.line(tuple(round(v*SCALE) for v in (44, 385, 656, 385)), fill=LINE, width=2)
         for i in range(4):
-            d.line(tuple(round(v*SCALE) for v in (130+i*120, 978, 203+i*120, 978)), fill=(42, 61, 66), width=3)
+            d.line(tuple(round(v*SCALE) for v in (130+i*120, 978, 203+i*120, 978)), fill=TRACK, width=3)
         return im
     text(d, 64, 56, 'PHYSICAL AI / PERSONAL FIELD NOTES', 15, MINT, mono=True)
     gradient_text(im, 53, 119, 'J1angJJ', 133)
@@ -74,10 +78,10 @@ def background():
     text(d, 65, 322, 'Intelligence, in contact.', 44, medium=True)
     text(d, 65, 419, 'Learning to interact with', 26, MUTED)
     text(d, 65, 456, 'the physical world.', 26, MUTED)
-    d.line(tuple(round(v*SCALE) for v in (65, 564, 627, 564)), fill=(44, 68, 72), width=2)
+    d.line(tuple(round(v*SCALE) for v in (65, 564, 627, 564)), fill=LINE, width=2)
     text(d, 65, 590, 'PERCEIVE  /  UNDERSTAND  /  INTERACT', 14, MINT, mono=True)
     for i in range(4):
-        d.line(tuple(round(v*SCALE) for v in (810+i*100, 645, 872+i*100, 645)), fill=(42, 61, 66), width=3)
+        d.line(tuple(round(v*SCALE) for v in (810+i*100, 645, 872+i*100, 645)), fill=TRACK, width=3)
     return im
 
 
@@ -113,6 +117,12 @@ def render(base, source, target, phase, stage, label, scan=None, motion_stage=No
         if scan is not None:
             highlight = max(0, 1-abs(y-scan)/48)*.4
             color = [v+(255-v)*highlight for v in color]
+        if LIGHT:
+            # Preserve photographic shading with dark teal marks on pale paper.
+            intensity = min(1, max(0, color[1] / 246))
+            ink = (20, 83, 94) if color[2] <= color[1]*1.15 else (59, 70, 135)
+            strength = .24 + .72*intensity
+            color = [BG[c]*(1-strength)+ink[c]*strength for c in range(3)]
         if MOBILE:
             x, y, radius = (100+x*.79)*SCALE, (402+y*.79)*SCALE, radius*.79*SCALE
         else:
@@ -128,8 +138,9 @@ def render(base, source, target, phase, stage, label, scan=None, motion_stage=No
 
 
 def main():
-    global MOBILE, W, H, SIZE
+    global MOBILE, LIGHT, W, H, SIZE, BG, MINT, FG, MUTED, LINE, TRACK
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--theme', choices=['dark', 'light'], default='dark', help='Render a coordinated light or dark palette.')
     parser.add_argument('--mobile', action='store_true', help='Render a vertical layout for narrow screens.')
     parser.add_argument('--output', type=Path, default=ROOT/'readme/resources/physical-ai-hero.gif')
     parser.add_argument('--stills', type=Path, help='Optional directory for four stationary previews and four transition previews.')
@@ -138,6 +149,13 @@ def main():
         MOBILE, W, H, SIZE = True, 700, 1010, (560, 808)
         if args.output == ROOT/'readme/resources/physical-ai-hero.gif':
             args.output = ROOT/'readme/resources/physical-ai-hero-mobile.gif'
+    if args.theme == 'light':
+        LIGHT = True
+        BG, MINT, FG, MUTED = (245, 248, 247), (19, 107, 103), (26, 48, 54), (79, 105, 110)
+        LINE, TRACK = (185, 206, 205), (204, 219, 218)
+        if args.output in (ROOT/'readme/resources/physical-ai-hero.gif', ROOT/'readme/resources/physical-ai-hero-mobile.gif'):
+            suffix = '-mobile-light.gif' if MOBILE else '-light.gif'
+            args.output = ROOT/('readme/resources/physical-ai-hero'+suffix)
     with gzip.open(ROOT/'readme/art/particle-shapes.json.gz', 'rt') as f:
         data = json.load(f)
     names, shapes = data['order'], data['shapes']
