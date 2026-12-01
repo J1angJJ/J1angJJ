@@ -1,43 +1,19 @@
-<div align="center">
-  <h1>Hi 👋, I'm J1angJJ</h1>
-  <p><strong>Confusion is part of programming, and building is how I debug it.</strong></p>
-</div>
-
-## 👨🏻‍💻 About Me
-
-- 🔭 Exploring robotics, automation, and practical software engineering.
-- 🌱 Learning Python, C/C++, Linux, ROS, and machine learning workflows.
-- 🛠️ Building tools that connect code with real-world systems.
-- 📝 Collecting projects, notes, and experiments here.
-- 💬 Happy to talk about Python, Git, Linux, or developer tooling.
-
-## 📊 GitHub Activity
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/languages.svg">
-  <img src="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/languages.svg" alt="Most used languages">
-</picture>
-
-The contribution snake below is generated from my GitHub activity and updated by GitHub Actions.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/grid-snake.svg">
-  <img src="https://raw.githubusercontent.com/J1angJJ/J1angJJ/main/readme/resources/grid-snake.svg" alt="GitHub contribution snake animation">
-</picture>
-
-## 🧰 Technologies and Interests
-
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=anaconda,c,docker,git,github,latex,linux,md,py,pytorch,ros,ubuntu,vscode&perline=14" alt="Skill icons">
-  </a>
+  <picture>
+    <source media="(max-width: 600px)" srcset="readme/resources/physical-ai-hero-mobile.gif">
+    <img src="readme/resources/physical-ai-hero.gif" width="100%" alt="J1angJJ — Physical AI. Intelligence, in contact. Photo-derived particles transform between a humanoid robot, a robotic arm, a dexterous hand and a quadruped robot.">
+  </picture>
 </p>
 
-`Python` `C` `C++` `Linux` `ROS` `Git` `Docker` `PyTorch` `LaTeX` `Markdown` `VS Code`
+<p align="center">
+  <img src="readme/resources/tech-icons.svg" width="273" height="48" alt="ROS, Linux, Python, C++, PyTorch">
+</p>
 
-## 🤝 Connect
-
-- GitHub: [@J1angJJ](https://github.com/J1angJJ)
-- Profile repository: [J1angJJ/J1angJJ](https://github.com/J1angJJ/J1angJJ)
+<details>
+  <summary>A little motion from my GitHub activity</summary>
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="readme/resources/grid-snake-dark.svg">
+    <img src="readme/resources/grid-snake.svg" width="100%" alt="An animated snake moving through my GitHub contribution calendar, updated daily.">
+  </picture>
+</details>
