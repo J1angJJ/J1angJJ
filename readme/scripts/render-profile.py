@@ -36,6 +36,22 @@ def text(draw, x, y, value, size, color=FG, mono=False, medium=False):
               font=font(size, mono, medium), fill=color)
 
 
+def gradient_text(im, x, y, value, size):
+    mask = Image.new('L', im.size)
+    ImageDraw.Draw(mask).text((round(x*SCALE), round(y*SCALE)), value,
+                             font=font(size, medium=True), fill=255)
+    ramp = Image.new('RGB', im.size)
+    d = ImageDraw.Draw(ramp)
+    left, right = round(x*SCALE), round((x+size*4.4)*SCALE)
+    stops = [(223, 255, 239), (137, 229, 217), (156, 174, 246)]
+    for col in range(im.width):
+        t = min(1, max(0, (col-left)/max(1,right-left))) * 2
+        index = min(1, int(t)); frac = t-index
+        color = tuple(round(stops[index][c]*(1-frac)+stops[index+1][c]*frac) for c in range(3))
+        d.line((col, 0, col, im.height), fill=color)
+    im.paste(ramp, (0, 0), mask)
+
+
 def background():
     im = Image.new('RGB', (round(W*SCALE), round(H*SCALE)), BG)
     d = ImageDraw.Draw(im)
@@ -43,20 +59,21 @@ def background():
     im = im.filter(ImageFilter.GaussianBlur(90*SCALE))
     d = ImageDraw.Draw(im)
     if MOBILE:
-        text(d, 44, 42, 'J1angJJ / PHYSICAL AI', 16, MINT, mono=True)
-        text(d, 40, 116, 'Intelligence,', 64, medium=True)
-        text(d, 40, 191, 'in contact.', 64, medium=True)
-        text(d, 44, 295, 'Learning to interact with', 23, MUTED)
-        text(d, 44, 328, 'the physical world.', 23, MUTED)
+        text(d, 44, 42, 'PHYSICAL AI / PERSONAL FIELD NOTES', 14, MINT, mono=True)
+        gradient_text(im, 35, 84, 'J1angJJ', 112)
+        d = ImageDraw.Draw(im)
+        text(d, 44, 241, 'Intelligence, in contact.', 35, medium=True)
+        text(d, 44, 304, 'Learning to interact with the physical world.', 21, MUTED)
         d.line(tuple(round(v*SCALE) for v in (44, 385, 656, 385)), fill=(44, 68, 72), width=2)
         for i in range(4):
             d.line(tuple(round(v*SCALE) for v in (130+i*120, 978, 203+i*120, 978)), fill=(42, 61, 66), width=3)
         return im
-    text(d, 64, 56, 'J1angJJ / PHYSICAL AI', 18, MINT, mono=True)
-    text(d, 60, 198, 'Intelligence,', 83, medium=True)
-    text(d, 60, 294, 'in contact.', 83, medium=True)
-    text(d, 65, 428, 'Learning to interact with', 26, MUTED)
-    text(d, 65, 465, 'the physical world.', 26, MUTED)
+    text(d, 64, 56, 'PHYSICAL AI / PERSONAL FIELD NOTES', 15, MINT, mono=True)
+    gradient_text(im, 53, 119, 'J1angJJ', 133)
+    d = ImageDraw.Draw(im)
+    text(d, 65, 322, 'Intelligence, in contact.', 44, medium=True)
+    text(d, 65, 419, 'Learning to interact with', 26, MUTED)
+    text(d, 65, 456, 'the physical world.', 26, MUTED)
     d.line(tuple(round(v*SCALE) for v in (65, 564, 627, 564)), fill=(44, 68, 72), width=2)
     text(d, 65, 590, 'PERCEIVE  /  UNDERSTAND  /  INTERACT', 14, MINT, mono=True)
     for i in range(4):

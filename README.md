@@ -5,9 +5,35 @@
   </picture>
 </p>
 
-<p align="center">
+### Hello, I'm J1angJJ.
+
+Exploring how intelligence perceives, learns, and interacts with the physical world.
+This is my open notebook of code, experiments, and things built along the way.
+
+**Observe carefully. Build something. Learn from what happens.**
+
+<p>
+  <a href="https://github.com/J1angJJ?tab=repositories">Browse my code ↗</a>
+  &nbsp; · &nbsp;
+  <a href="mailto:j1angjj.dev@gmail.com">Say hello ↗</a>
+</p>
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="readme/resources/code-composition-mobile.svg">
+    <img src="readme/resources/code-composition.svg" width="100%" alt="Code composition: language distribution by bytes across my public source repositories, excluding forks and archived repositories.">
+  </picture>
+</p>
+
+### Tools I keep close
+
+<p>
   <img src="readme/resources/tech-icons.svg" width="273" height="48" alt="ROS, Linux, Python, C++, PyTorch">
 </p>
+
+ROS &nbsp; / &nbsp; Linux &nbsp; / &nbsp; Python &nbsp; / &nbsp; C++ &nbsp; / &nbsp; PyTorch
+
+---
 
 <details>
   <summary>A little motion from my GitHub activity</summary>
