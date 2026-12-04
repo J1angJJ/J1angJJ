@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="480" viewBox="0 0 620 480" role="img" aria-labelledby="title desc">
-  <title id="title">Code composition</title><desc id="desc">Language distribution by bytes in public non-fork, non-archived repositories. Snapshot 2026.12.02.</desc>
+  <title id="title">Code composition</title><desc id="desc">Language distribution by bytes in public non-fork, non-archived repositories. Snapshot 2026.12.04.</desc>
   <rect width="620" height="480" fill="#f5f8f7"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="36" y="46" font-family="monospace" font-size="17" letter-spacing="2" fill="#136b67">CODE / COMPOSITION</text>
@@ -24,6 +24,6 @@
     <circle cx="314" cy="368" r="4" fill="#a5977d"/>
     <text x="330" y="373" fill="#314f54" font-size="21">Other</text>
     <text x="534" y="373" text-anchor="end" fill="#4f696e" font-size="20">7.2%</text>
-    <text x="36" y="453" font-family="monospace" font-size="15" fill="#4f696e">SNAPSHOT / 2026.12.02</text>
+    <text x="36" y="453" font-family="monospace" font-size="15" fill="#4f696e">SNAPSHOT / 2026.12.04</text>
   </g>
 </svg>
